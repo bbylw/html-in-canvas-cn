@@ -140,5 +140,25 @@ function setupHero({ THREE, scene, camera, el }) {
 
 export default function HeroCanvas() {
   const { ref } = useThree(setupHero, [])
-  return <div className="hero-canvas" ref={ref} />
+  return (
+    <div className="hero-canvas" ref={ref}>
+      <div className="hero-fallback" aria-hidden="true">
+        <div className="hf-card hf-back">
+          <span className="hf-tag">content="drawable"</span>
+          <strong>drawElementImage(el, dx, dy)</strong>
+          <span className="hf-bar" />
+        </div>
+        <div className="hf-card hf-main">
+          <span className="hf-tag">// paint 事件</span>
+          <strong>在画布中渲染 HTML</strong>
+          <p>canvasTransform 同步 DOM 几何与命中测试</p>
+          <div className="hf-chip">updateElementGeometry</div>
+        </div>
+        <div className="hf-card hf-chip-card">
+          <span className="hf-tag">WebGL / WebGPU</span>
+          <strong>texElementSubImage2D</strong>
+        </div>
+      </div>
+    </div>
+  )
 }

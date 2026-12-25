@@ -67,7 +67,7 @@ export function drawBarChart(ctx, w, h) {
     ctx.fill()
   }
 
-  drawText(ctx, 'drawElementImage() → WebGL · 实时刷新', 34, h - 40, { font: '13px monospace', color: '#6b6453' })
+  drawText(ctx, 'texElementSubImage2D() → WebGL · 实时纹理', 34, h - 40, { font: '13px monospace', color: '#6b6453' })
   ctx.restore()
 }
 
@@ -201,36 +201,20 @@ export function drawCode(ctx, w, h) {
 
   // 代码
   const codeLines = [
-    { t: '// paint event', c: '#6E675B', x: 30 },
-    { t: 'canvas.onpaint = (event) => {', c: '#F3EFE7', x: 30 },
-    { t: 'const tex = ctx.drawElementImage(', c: '#F3EFE7', x: 50 },
-    { t: 'form_element, 100, 0', c: '#F3EFE7', x: 70 },
-    { t: ');', c: '#F3EFE7', x: 50 },
-    { t: 'form_element.style.transform =', c: '#F3EFE7', x: 50 },
-    { t: 'tex.toString();', c: '#F3EFE7', x: 70 },
-    { t: '};', c: '#F3EFE7', x: 30 },
+    { t: '// canvas.onpaint', c: '#6E675B', x: 30 },
+    { t: 'ctx.drawElementImage(', c: '#F3EFE7', x: 30 },
+    { t: 'form, 100, 0', c: '#F3EFE7', x: 50 },
+    { t: '); // 自动同步几何', c: '#F2A65A', x: 30 },
+    { t: 'canvas.updateElementGeometry(', c: '#F3EFE7', x: 30 },
+    { t: 'card, { canvasTransform: m }', c: '#F3EFE7', x: 50 },
+    { t: ');', c: '#F3EFE7', x: 30 },
+    { t: 'canvas.requestPaint();', c: '#F8C489', x: 30 },
   ]
-  ctx.font = '13px monospace'
+  ctx.font = '12px monospace'
   ctx.textBaseline = 'top'
   codeLines.forEach((l, i) => {
     ctx.fillStyle = l.c
     ctx.fillText(l.t, l.x, 60 + i * 24)
-  })
-
-  // 关键词高亮
-  const kw = ['canvas', 'onpaint', 'drawElementImage', 'transform', 'toString']
-  ctx.font = '13px monospace'
-  codeLines.forEach((l, i) => {
-    const y = 60 + i * 24
-    // 简单关键词着色
-    if (l.t.includes('const')) {
-      ctx.fillStyle = '#E56A3C'
-      ctx.fillText('const', l.x, y)
-    }
-    if (l.t.includes('canvas.')) {
-      ctx.fillStyle = '#E56A3C'
-      ctx.fillText('canvas', l.x, y)
-    }
   })
 
   ctx.restore()
@@ -464,7 +448,7 @@ export function drawDemoCard(ctx, w, h, { heading, sub, accent }) {
   ctx.save()
   ctx.clip()
   const pad = 24
-  drawText(ctx, 'CANVAS CHILD', pad, pad, { font: '12px monospace', color: accent })
+  drawText(ctx, 'DRAWABLE SUBTREE', pad, pad, { font: '12px monospace', color: accent })
   drawText(ctx, heading, pad, pad + 20, { font: '26px sans-serif', color: '#16110C', weight: '800' })
 
   // 描述（手动换行）

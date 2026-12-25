@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 
-// 制版索引栏：固定在左侧的"图纸标题栏"，用细引线 + 编号标记阅读顺序（页面是一次提案导览）。
+// 左侧章节索引标尺
 const items = [
   { href: 'status', n: '00' },
   { href: 'motivation', n: '01' },
   { href: 'proposal', n: '02' },
-  { href: 'pipeline', n: '03' },
-  { href: 'demo', n: '04' },
-  { href: 'examples', n: '05' },
-  { href: 'demos', n: '06' },
-  { href: 'security', n: '07' },
-  { href: 'alt', n: '08' },
-  { href: 'authors', n: '09' },
+  { href: 'geometry', n: '03' },
+  { href: 'pipeline', n: '04' },
+  { href: 'demo', n: '05' },
+  { href: 'nested', n: '06' },
+  { href: 'demos', n: '07' },
+  { href: 'security', n: '08' },
+  { href: 'alt', n: '09' },
+  { href: 'authors', n: '10' },
 ]
 
 export default function Rail() {
@@ -24,7 +25,7 @@ export default function Rail() {
           if (e.isIntersecting) setActive(e.target.id)
         })
       },
-      { rootMargin: '-45% 0px -50% 0px' }
+      { rootMargin: '-40% 0px -55% 0px' }
     )
     items.forEach((l) => {
       const el = document.getElementById(l.href)

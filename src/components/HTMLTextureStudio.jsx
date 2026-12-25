@@ -116,11 +116,11 @@ export default function HTMLTextureStudio() {
       <div className="head">
         <span className="tag">three.js · HTML → WebGL 纹理</span>
         <h4>HTML 纹理工作室</h4>
-        <p>同一段内容 · 任意几何 · 边缘辉光</p>
+        <p>对应 texElementSubImage2D · 任意几何</p>
       </div>
       <div className="body">
         <div className="canvas-host" ref={ref} style={{ height: 420, cursor: 'grab' }}>
-          <span className="canvas-hint">拖动旋转 · drawElementImage</span>
+          <span className="canvas-hint">拖动旋转 · texElementSubImage2D</span>
         </div>
         <div className="studio-grid">
           <div className="seg-group">
@@ -153,10 +153,7 @@ export default function HTMLTextureStudio() {
         <div className="callout" style={{ marginTop: 16 }}>
           <span className="ic">🧪</span>
           <p>
-            在真实实现中，只需在 <code className="inline-code">paint</code> 事件里调用一次{' '}
-            <code className="inline-code">texElementImage2D(target, ..., element)</code>，HTML 便成为可施加任意
-            WebGL 着色器的纹理——这里用 <code className="inline-code">ShaderMaterial</code> 直接编写 GLSL，
-            几何体运行时可切换。共 5 种内容源 × 6 种几何。
+            在真实实现中，先用 <code className="inline-code">getElementImageDefaultSize(el)</code> 分配纹理，再在 <code className="inline-code">paint</code> 事件中调用 <code className="inline-code">texElementSubImage2D(...)</code>，即可把 HTML 子树快照上传为 WebGL 纹理，并在 3D 场景里叠加任意 GLSL 着色器。共 5 种内容源 × 6 种几何。
           </p>
         </div>
       </div>

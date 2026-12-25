@@ -6,12 +6,12 @@ import { useThree } from '../lib/useThree'
 import { drawCubeFace } from '../lib/render'
 
 const FACES = [
-  { tag: 'PRIMITIVE 01', title: 'layoutsubtree', desc: '让 Canvas 后代元素参与布局、介入命中测试，成为所有后代的包含块。', seed: 0.2 },
-  { tag: 'PRIMITIVE 02', title: 'drawElementImage', desc: '把一个 canvas 子元素绘制进 canvas，并返回可同步位置的 CSS 变换。', seed: 1.1 },
-  { tag: 'PRIMITIVE 03', title: 'paint 事件', desc: '任意子元素渲染变化时触发；requestPaint() 可让每帧都刷新。', seed: 2.0 },
-  { tag: 'PRIMITIVE 04', title: 'captureElementImage', desc: '将元素快照捕获为 ElementImage，可传输到 Worker 绘制到 OffscreenCanvas。', seed: 2.9 },
-  { tag: 'SYNC', title: '位置同步', desc: '更新 element.style.transform，使 DOM 位置与绘制位置一致，保障可访问性。', seed: 3.7 },
-  { tag: 'USE CASE', title: '3D 上下文', desc: '在 3D 场景表面渲染丰富的 2D HTML 内容，例如游戏内 HUD。', seed: 4.6 },
+  { tag: 'PRIMITIVE 01', title: 'content="drawable"', desc: '让 canvas 直接子元素参与布局与块化；默认 content="fallback" 保持回退语义。', seed: 0.2 },
+  { tag: 'PRIMITIVE 02', title: 'drawable', desc: '声明可绘制子树，隐含 isolation: isolate 与包含块；支持嵌套 drawable。', seed: 1.1 },
+  { tag: 'PRIMITIVE 03', title: 'paint 事件', desc: '快照变化时触发并给出 changedElements；requestPaint() 可每帧刷新。', seed: 2.0 },
+  { tag: 'PRIMITIVE 04', title: 'drawElementImage', desc: '2D 绘制快照；WebGL 用 texElementSubImage2D，WebGPU 用 drawElementImageToTexture。', seed: 2.9 },
+  { tag: 'PRIMITIVE 05', title: 'updateElementGeometry', desc: '用 canvasTransform 与 canvasClip 同步命中测试与可访问性几何。', seed: 3.7 },
+  { tag: 'WORKER', title: 'ElementImage', desc: 'captureElementImage 捕获快照，跨线程传输到 Worker 的 OffscreenCanvas 绘制。', seed: 4.6 },
 ]
 
 const FACE_NORMALS = [
