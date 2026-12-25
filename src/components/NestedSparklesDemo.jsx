@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { RangeField } from './Fields'
 
 // 本地复刻官方 Examples/nested-sparkles.html：
 // 外层 #poem 是 drawable，内层 #sparkle 也是 drawable 时，drawElementImage(poem)
@@ -161,18 +162,18 @@ export default function NestedSparklesDemo() {
   return (
     <div>
       <div className="split split-asym">
-        <div className="canvas-host" style={{ minHeight: 330 }}>
-          <canvas ref={canvasRef} style={{ width: '100%', height: '100%', minHeight: 330, display: 'block', aspectRatio: '640 / 330' }} />
+        <div className="canvas-host ratio-host">
+          <canvas ref={canvasRef} style={{ width: '100%', height: 'auto', aspectRatio: '640 / 330', display: 'block' }} />
           <span className="canvas-hint">paint 事件 · 嵌套 drawable</span>
         </div>
         <div className="editor" style={{ justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <span className="seg-label">DOM 结构开关</span>
             <div className="seg">
-              <button className={nestedDrawable ? 'on' : ''} onClick={() => setNestedDrawable(true)}>
+              <button type="button" className={nestedDrawable ? 'on' : ''} onClick={() => setNestedDrawable(true)}>
                 sparkle 带 drawable
               </button>
-              <button className={!nestedDrawable ? 'on' : ''} onClick={() => setNestedDrawable(false)}>
+              <button type="button" className={!nestedDrawable ? 'on' : ''} onClick={() => setNestedDrawable(false)}>
                 不带 drawable
               </button>
             </div>
@@ -184,29 +185,17 @@ export default function NestedSparklesDemo() {
               )}
             </p>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <label>
-              内层偏移 X
-              <input type="range" min="-90" max="120" disabled={!nestedDrawable} value={offset.x} onChange={(e) => setOffset({ ...offset, x: +e.target.value })} />
-              <span className="val">{offset.x}px</span>
-            </label>
-            <label>
-              内层偏移 Y
-              <input type="range" min="-120" max="50" disabled={!nestedDrawable} value={offset.y} onChange={(e) => setOffset({ ...offset, y: +e.target.value })} />
-              <span className="val">{offset.y}px</span>
-            </label>
-            <label>
-              星光密度
-              <input type="range" min="0" max="40" value={sparkleCount} onChange={(e) => setSparkleCount(+e.target.value)} />
-              <span className="val">{sparkleCount}</span>
-            </label>
+          <div className="editor-fields">
+            <RangeField label="内层偏移 X" min={-90} max={120} disabled={!nestedDrawable} value={offset.x} display={`${offset.x}px`} onChange={(v) => setOffset({ ...offset, x: v })} />
+            <RangeField label="内层偏移 Y" min={-120} max={50} disabled={!nestedDrawable} value={offset.y} display={`${offset.y}px`} onChange={(v) => setOffset({ ...offset, y: v })} />
+            <RangeField label="星光密度" min={0} max={40} value={sparkleCount} display={sparkleCount} onChange={setSparkleCount} />
           </div>
           <div className="seg">
-            <button className={loop ? 'on' : ''} onClick={() => setLoop(true)}>requestPaint 循环</button>
-            <button className={!loop ? 'on' : ''} onClick={() => setLoop(false)}>按需绘制</button>
+            <button type="button" className={loop ? 'on' : ''} onClick={() => setLoop(true)}>requestPaint 循环</button>
+            <button type="button" className={!loop ? 'on' : ''} onClick={() => setLoop(false)}>按需绘制</button>
           </div>
           {!loop && (
-            <button className="btn ghost" style={{ padding: '8px 12px', fontSize: 12 }} onClick={() => setTick((v) => v + 1)}>
+            <button type="button" className="btn ghost" style={{ padding: '8px 12px', fontSize: 12 }} onClick={() => setTick((v) => v + 1)}>
               canvas.requestPaint() 单帧
             </button>
           )}

@@ -19,6 +19,8 @@ export default function Rail() {
   const [active, setActive] = useState('')
 
   useEffect(() => {
+    const onScroll = () => { if (window.scrollY < 260) setActive('') }
+    window.addEventListener('scroll', onScroll, { passive: true })
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -31,7 +33,7 @@ export default function Rail() {
       const el = document.getElementById(l.href)
       if (el) obs.observe(el)
     })
-    return () => obs.disconnect()
+    return () => { obs.disconnect(); window.removeEventListener('scroll', onScroll) }
   }, [])
 
   return (

@@ -63,6 +63,7 @@ export function useThree(factory, deps = []) {
         el.classList.add('webgl-unsupported')
         return
       }
+      renderer.domElement.className = 'three-canvas'
       el.appendChild(renderer.domElement)
       renderer.domElement.addEventListener('webglcontextlost', onLost)
       scene = new THREE.Scene()

@@ -3,6 +3,8 @@ import * as THREE from 'three'
 import { renderToTexture } from '../lib/htmlToCanvas'
 import { createHtmlMaterial } from '../lib/htmlShader'
 import { useThree } from '../lib/useThree'
+import { CubeFallback } from './WebglFallbacks'
+import { RangeField, CheckField } from './Fields'
 import { drawCubeFace } from '../lib/render'
 
 const FACES = [
@@ -90,6 +92,7 @@ function setupCube({ THREE, renderer, scene, camera, el, onFocus }) {
     setSpeed: (v) => { speed.value = v },
     setAuto: (v) => { auto.value = v },
     clearFocus: () => { focusedRef.current = false; targetQuat.current = null },
+    focusFace: (i) => { targetQuat.current = new THREE.Quaternion().setFromUnitVectors(FACE_NORMALS[i], new THREE.Vector3(0, 0, 1)); focusedRef.current = true },
     update() {
       const now = performance.now() / 1000
       mats.forEach((m) => (m.userData.uniforms.uTime.value = now))
@@ -123,29 +126,33 @@ export default function HTMLCube() {
   useEffect(() => { apiRef.current?.setSpeed(speed) }, [speed, apiRef])
   useEffect(() => { apiRef.current?.setAuto(auto) }, [auto, apiRef])
   const reset = () => { apiRef.current?.clearFocus(); setFocus(null) }
+  const pickFace = (i) => { apiRef.current?.focusFace(i); setFocus(i) }
 
   return (
     <div>
       <div className="canvas-host" ref={ref} style={{ height: 440, cursor: 'grab' }}>
         <span className="canvas-hint">拖动旋转 · 点击聚焦</span>
+        <CubeFallback faces={FACES} speed={speed} auto={auto} focus={focus} />
         {focus !== null && (
           <div className="caption show">
             <div className="t">{FACES[focus].title}</div>
             <div className="d">{FACES[focus].desc}</div>
-            <button className="back" onClick={reset}>← 返回自动旋转</button>
+            <button type="button" className="back" onClick={reset}>返回自动旋转</button>
           </div>
         )}
       </div>
-      <div className="controls">
-        <label>旋转速度
-          <input type="range" min="0" max="2" step="0.05" value={speed} onChange={(e) => setSpeed(parseFloat(e.target.value))} />
-          <span className="val">{speed.toFixed(2)}×</span>
-        </label>
-        <label style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-          <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />
-          自动旋转
-        </label>
+      <div className="face-picker" role="group" aria-label="选择立方体面">
+        {FACES.map((f, i) => (
+          <button type="button" key={f.tag} className={focus === i ? 'on' : ''} onClick={() => (focus === i ? reset() : pickFace(i))}>
+            <span className="fp-idx">0{i + 1}</span>
+            <span>{['content', 'drawable', 'paint', 'drawImage', 'geometry', 'Worker'][i]}</span>
+          </button>
+        ))}
       </div>
-    </div>
+      <div className="controls controls-bar">
+        <RangeField label="旋转速度" min={0} max={2} step={0.05} value={speed} display={`${speed.toFixed(2)}×`} onChange={setSpeed} />
+        <CheckField checked={auto} onChange={setAuto}>自动旋转</CheckField>
+      </div>
+</div>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { RangeField, CheckField } from './Fields'
 
 // 交互演示 Primitive 5（updateElementGeometry）与 Accessibility 模型的关系：
 //  - 画布中实色卡片 = drawElementImage 的实际绘制位置
@@ -146,11 +147,11 @@ export default function GeometrySyncDemo() {
   return (
     <div>
       <div className="split split-asym">
-        <div className="canvas-host" style={{ minHeight: 360 }}>
+        <div className="canvas-host ratio-host">
           <canvas
             ref={canvasRef}
             onPointerMove={onMove}
-            style={{ width: '100%', height: '100%', minHeight: 360, display: 'block', aspectRatio: '640 / 360', cursor: 'crosshair' }}
+            style={{ width: '100%', height: 'auto', aspectRatio: '640 / 360', display: 'block', cursor: 'crosshair' }}
           />
           <span className="canvas-hint">canvasTransform · canvasClip</span>
         </div>
@@ -158,46 +159,32 @@ export default function GeometrySyncDemo() {
         <div className="editor" style={{ gap: 12 }}>
           <span className="seg-label">drawElementImage 选项</span>
           <div className="seg">
-            <button className={!preserve ? 'on' : ''} onClick={() => setPreserve(false)}>
+            <button type="button" className={!preserve ? 'on' : ''} onClick={() => setPreserve(false)}>
               默认（自动同步几何）
             </button>
-            <button className={preserve ? 'on' : ''} onClick={() => setPreserve(true)}>
+            <button type="button" className={preserve ? 'on' : ''} onClick={() => setPreserve(true)}>
               preserveElementGeometry
             </button>
           </div>
-          <label>
-            绘制目标位置 X（#cardA）
-            <input type="range" min="20" max="380" value={x} onChange={(e) => setX(+e.target.value)} />
-            <span className="val">{x}px</span>
-          </label>
-          <label>
-            绘制目标位置 Y（#cardA）
-            <input type="range" min="20" max="230" value={y} onChange={(e) => setY(+e.target.value)} />
-            <span className="val">{y}px</span>
-          </label>
-
-          <label className="row">
-            <input type="checkbox" checked={useClip} onChange={(e) => setUseClip(e.target.checked)} />
-            设置 canvasClip（限制命中区域）
-          </label>
+          <div className="editor-fields">
+            <RangeField label="绘制位置 X（#cardA）" min={20} max={380} value={x} display={`${x}px`} onChange={setX} />
+            <RangeField label="绘制位置 Y（#cardA）" min={20} max={230} value={y} display={`${y}px`} onChange={setY} />
+          </div>
+          <CheckField checked={useClip} onChange={setUseClip}>
+            设置 <code className="inline-code">canvasClip</code> 限制命中区域
+          </CheckField>
           {useClip && (
-            <label>
-              canvasClip 高度
-              <input type="range" min="20" max={CARD_H} value={Math.min(clipH, CARD_H)} onChange={(e) => setClipH(+e.target.value)} />
-              <span className="val">{Math.min(clipH, CARD_H)}px</span>
-            </label>
+            <RangeField label="canvasClip 高度" min={20} max={CARD_H} value={Math.min(clipH, CARD_H)} display={`${Math.min(clipH, CARD_H)}px`} onChange={setClipH} />
           )}
 
-          <div style={{ borderTop: '1px solid var(--hair)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="editor-divider">
             <span className="seg-label">#cardB 无障碍原语</span>
-            <label className="row">
-              <input type="checkbox" checked={ariaHiddenB} onChange={(e) => setAriaHiddenB(e.target.checked)} />
-              aria-hidden="true"（移出无障碍树）
-            </label>
-            <label className="row">
-              <input type="checkbox" checked={inertB} onChange={(e) => setInertB(e.target.checked)} />
-              inert（隐藏视图 / 不参与命中）
-            </label>
+            <CheckField checked={ariaHiddenB} onChange={setAriaHiddenB}>
+              <code className="inline-code">aria-hidden="true"</code> 移出无障碍树
+            </CheckField>
+            <CheckField checked={inertB} onChange={setInertB}>
+              <code className="inline-code">inert</code> 隐藏视图 · 不参与命中
+            </CheckField>
           </div>
         </div>
       </div>

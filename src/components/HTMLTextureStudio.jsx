@@ -3,6 +3,8 @@ import * as THREE from 'three'
 import { renderToTexture } from '../lib/htmlToCanvas'
 import { createHtmlMaterial } from '../lib/htmlShader'
 import { useThree } from '../lib/useThree'
+import { StudioFallback } from './WebglFallbacks'
+import { RangeField } from './Fields'
 import { drawBarChart, drawTrend, drawForm, drawArticle, drawCode } from '../lib/render'
 
 const ASPECT = 560 / 360
@@ -121,13 +123,14 @@ export default function HTMLTextureStudio() {
       <div className="body">
         <div className="canvas-host" ref={ref} style={{ height: 420, cursor: 'grab' }}>
           <span className="canvas-hint">拖动旋转 · texElementSubImage2D</span>
+          <StudioFallback draw={SOURCES[source].draw} geom={geom} geomLabel={GEOMS.find((g) => g.key === geom)?.label || ''} uvRot={uvRot} sourceLabel={SOURCES[source].label} />
         </div>
         <div className="studio-grid">
           <div className="seg-group">
             <span className="seg-label">源内容</span>
             <div className="seg">
               {SOURCES.map((s, i) => (
-                <button key={s.key} className={source === i ? 'on' : ''} onClick={() => setSource(i)}>{s.label}</button>
+                <button type="button" key={s.key} className={source === i ? 'on' : ''} onClick={() => setSource(i)}>{s.label}</button>
               ))}
             </div>
           </div>
@@ -135,23 +138,17 @@ export default function HTMLTextureStudio() {
             <span className="seg-label">几何体</span>
             <div className="seg">
               {GEOMS.map((g) => (
-                <button key={g.key} className={geom === g.key ? 'on' : ''} onClick={() => setGeom(g.key)}>{g.label}</button>
+                <button type="button" key={g.key} className={geom === g.key ? 'on' : ''} onClick={() => setGeom(g.key)}>{g.label}</button>
               ))}
             </div>
           </div>
         </div>
-        <div className="controls">
-          <label>UV 旋转
-            <input type="range" min="0" max="6.283" step="0.01" value={uvRot} onChange={(e) => setUvRot(parseFloat(e.target.value))} />
-            <span className="val">{((uvRot * 180) / Math.PI).toFixed(0)}°</span>
-          </label>
-          <label>自转
-            <input type="range" min="0" max="2" step="0.05" value={spin} onChange={(e) => setSpin(parseFloat(e.target.value))} />
-            <span className="val">{spin.toFixed(2)}×</span>
-          </label>
+        <div className="controls controls-grid">
+          <RangeField label="UV 旋转" min={0} max={6.283} step={0.01} value={uvRot} display={`${Math.round((uvRot * 180) / Math.PI)}°`} onChange={setUvRot} />
+          <RangeField label="自转速度" min={0} max={2} step={0.05} value={spin} display={`${spin.toFixed(2)}×`} onChange={setSpin} />
         </div>
         <div className="callout" style={{ marginTop: 16 }}>
-          <span className="ic">🧪</span>
+          <span className="ic">GL</span>
           <p>
             在真实实现中，先用 <code className="inline-code">getElementImageDefaultSize(el)</code> 分配纹理，再在 <code className="inline-code">paint</code> 事件中调用 <code className="inline-code">texElementSubImage2D(...)</code>，即可把 HTML 子树快照上传为 WebGL 纹理，并在 3D 场景里叠加任意 GLSL 着色器。共 5 种内容源 × 6 种几何。
           </p>

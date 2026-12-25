@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { renderToCanvas } from '../lib/htmlToCanvas'
 import { drawTextCanvas } from '../lib/render'
 import { useThree } from '../lib/useThree'
+import { PointCloudFallback } from './WebglFallbacks'
 
 // 把一段文字用 Canvas 2D 渲染后，逐像素采样其 alpha，提取出"字形点云"，
 // 再用 THREE.Points 以发光粒子重建为可旋转、起伏的三维文字/图形。
@@ -166,13 +167,14 @@ export default function HTMLPointCloud() {
   return (
     <div>
       <div className="canvas-host" ref={ref} style={{ height: 360, cursor: 'crosshair' }}>
-        <span className="canvas-hint">像素 → THREE.Points · 鼠标交互</span>
+        <span className="canvas-hint">THREE.Points · 像素采样</span>
+        <PointCloudFallback preset={PRESETS[preset]} />
       </div>
       <div className="seg-group" style={{ marginTop: 12 }}>
         <span className="seg-label">字形点云 · 平滑变形</span>
         <div className="seg">
           {PRESETS.map((p, i) => (
-            <button key={p.key} className={preset === i ? 'on' : ''} onClick={() => setPreset(i)}>{p.label}</button>
+            <button type="button" key={p.key} className={preset === i ? 'on' : ''} onClick={() => setPreset(i)}>{p.label}</button>
           ))}
         </div>
       </div>

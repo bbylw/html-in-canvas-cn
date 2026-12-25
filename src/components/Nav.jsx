@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const links = [
   { href: '#motivation', label: '动机' },
@@ -16,6 +16,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
+  const navRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -31,7 +32,7 @@ export default function Nav() {
           if (e.isIntersecting) setActive(e.target.id)
         })
       },
-      { rootMargin: '-40% 0px -55% 0px' }
+      { rootMargin: '-35% 0px -55% 0px' }
     )
     links.forEach((l) => {
       const el = document.getElementById(l.href.slice(1))
@@ -42,12 +43,17 @@ export default function Nav() {
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    const onDown = (e) => { if (open && navRef.current && !navRef.current.contains(e.target)) setOpen(false) }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [open])
 
   return (
-    <nav className={`nav ${scrolled ? 'scrolled' : ''}`} aria-label="主导航">
+    <nav ref={navRef} className={`nav ${scrolled ? 'scrolled' : ''}`} aria-label="主导航">
       <a className="brand" href="#top" onClick={() => setOpen(false)}>
         <span className="logo">&lt;/&gt;</span>
         <span>
@@ -67,7 +73,7 @@ export default function Nav() {
         </a>
         <button
           type="button"
-          className="nav-toggle"
+          className={`nav-toggle ${open ? 'open' : ''}`}
           aria-expanded={open}
           aria-label={open ? '关闭菜单' : '打开菜单'}
           onClick={() => setOpen((v) => !v)}
@@ -77,12 +83,14 @@ export default function Nav() {
       </div>
       {open && (
         <div className="mobile-menu">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className={active === l.href.slice(1) ? 'active' : ''} onClick={() => setOpen(false)}>
-              {l.label}
-            </a>
-          ))}
-          <a href="https://github.com/WICG/html-in-canvas" target="_blank" rel="noreferrer">GitHub 仓库</a>
+          <div className="mobile-menu-grid">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className={active === l.href.slice(1) ? 'active' : ''} onClick={() => setOpen(false)}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+          <a className="mobile-gh" href="https://github.com/WICG/html-in-canvas" target="_blank" rel="noreferrer">WICG 官方仓库</a>
         </div>
       )}
     </nav>

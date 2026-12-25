@@ -6,5 +6,15 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173
+  },
+  build: {
+    chunkSizeWarningLimit: 900,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'three', test: /node_modules[\\/]three/ }]
+        }
+      }
+    }
   }
 })

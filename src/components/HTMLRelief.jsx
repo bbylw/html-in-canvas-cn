@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { renderToTexture } from '../lib/htmlToCanvas'
 import { useThree } from '../lib/useThree'
+import { ReliefFallback } from './WebglFallbacks'
+import { RangeField } from './Fields'
 import { drawTextCanvas, drawReliefBars, drawReliefRing, drawReliefWave, drawReliefGrid } from '../lib/render'
 
 // 把内容的亮度作为位移贴图（displacementMap）驱动真实 3D 几何，
@@ -138,30 +140,22 @@ export default function HTMLRelief() {
   return (
     <div>
       <div className="canvas-host" ref={ref} style={{ height: 360, cursor: 'crosshair' }}>
-        <span className="canvas-hint">displacementMap + normalMap · 移动鼠标控制光源</span>
+        <span className="canvas-hint">displacementMap · 光照控制</span>
+        <ReliefFallback draw={PRESETS[preset].draw} metalness={metalness} roughness={roughness} displacement={displacement} />
       </div>
-      <div className="seg-group" style={{ marginTop: 12 }}>
+      <div className="seg-group" style={{ marginTop: 14 }}>
         <span className="seg-label">浮雕内容</span>
         <div className="seg">
           {PRESETS.map((p, i) => (
-            <button key={p.key} className={preset === i ? 'on' : ''} onClick={() => setPreset(i)}>{p.label}</button>
+            <button type="button" key={p.key} className={preset === i ? 'on' : ''} onClick={() => setPreset(i)}>{p.label}</button>
           ))}
         </div>
       </div>
-      <div className="controls">
-        <label>金属度
-          <input type="range" min="0" max="1" step="0.01" value={metalness} onChange={(e) => setMetalness(parseFloat(e.target.value))} />
-          <span className="val">{metalness.toFixed(2)}</span>
-        </label>
-        <label>粗糙度
-          <input type="range" min="0" max="1" step="0.01" value={roughness} onChange={(e) => setRoughness(parseFloat(e.target.value))} />
-          <span className="val">{roughness.toFixed(2)}</span>
-        </label>
-        <label>位移强度
-          <input type="range" min="0" max="1.5" step="0.01" value={displacement} onChange={(e) => setDisplacement(parseFloat(e.target.value))} />
-          <span className="val">{displacement.toFixed(2)}</span>
-        </label>
+      <div className="controls controls-grid three">
+        <RangeField label="金属度" min={0} max={1} step={0.01} value={metalness} display={metalness.toFixed(2)} onChange={setMetalness} />
+        <RangeField label="粗糙度" min={0} max={1} step={0.01} value={roughness} display={roughness.toFixed(2)} onChange={setRoughness} />
+        <RangeField label="位移强度" min={0} max={1.5} step={0.01} value={displacement} display={displacement.toFixed(2)} onChange={setDisplacement} />
       </div>
-    </div>
+</div>
   )
 }

@@ -64,7 +64,7 @@ export default function RotatedTextDemo() {
         ctx.rotate(ang)
         ctx.scale(scale, scale)
 
-        ctx.font = `${l.weight} ${l.s}px "Space Grotesk", "Noto Sans SC", system-ui, sans-serif`
+        ctx.font = `${l.weight} ${l.s}px "Space Grotesk", "Noto Sans SC Variable", system-ui, sans-serif`
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
 
@@ -94,7 +94,7 @@ export default function RotatedTextDemo() {
   return (
     <div className="canvas-host" style={{ height: 320, cursor: 'crosshair' }}>
       <canvas ref={ref} style={{ width: '100%', height: 320, display: 'block' }} />
-      <span className="canvas-hint">鼠标交互 · drawElementImage</span>
+      <span className="canvas-hint">鼠标倾斜 · 渐变流动</span>
     </div>
   )
 }

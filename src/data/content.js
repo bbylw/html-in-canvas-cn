@@ -17,7 +17,7 @@ export const meta = {
 }
 
 export const motivationIntro =
-  '目前没有 Web API 能够轻松地将复杂的文本及其它内容排版后渲染进 <canvas>。因此，基于 <canvas> 的内容在可访问性、国际化、性能和质量上都存在不足。'
+  '目前没有 Web API 能够轻松地将复杂的文本及其它内容排版后渲染进 <code>&lt;canvas&gt;</code>。因此，基于 <code>&lt;canvas&gt;</code> 的内容在可访问性、国际化、性能和质量上都存在不足。'
 
 export const useCases = [
   { ic: 'T', h: 'Canvas 中带样式的排版内容', p: '图表组件（图例、坐标轴等）、创意工具中的富内容框、游戏内菜单，都强烈需要更好的带样式文本支持。' },

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { renderToCanvas } from '../lib/htmlToCanvas'
+import { RangeField, CheckField } from './Fields'
 import { drawDemoCard } from '../lib/render'
 
 // 2D 上下文模拟：左侧编辑富 HTML 内容，右侧实时栅格化并用 drawElementImage 绘制。
@@ -118,14 +119,10 @@ export default function CanvasDrawDemo() {
           <label className="row">强调色
             <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} />
           </label>
-          <label className="row">
-            <input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} />
-            显示网格
-          </label>
-          <label className="row">
-            <input type="checkbox" checked={preserveGeo} onChange={(e) => setPreserveGeo(e.target.checked)} />
-            preserveElementGeometry: true
-          </label>
+          <CheckField checked={showGrid} onChange={setShowGrid}>显示参考网格</CheckField>
+          <CheckField checked={preserveGeo} onChange={setPreserveGeo}>
+            <code className="inline-code">preserveElementGeometry</code>
+          </CheckField>
           <div style={{ marginTop: 'auto', fontSize: 11, color: 'var(--text-faint)', fontFamily: 'var(--mono)', lineHeight: 1.65 }}>
             getElementTransform(el)：<br />
             <span style={{ color: preserveGeo ? '#E58A78' : '#9BC47F' }}>
@@ -140,19 +137,10 @@ export default function CanvasDrawDemo() {
           <span className="canvas-hint">drawElementImage()</span>
         </div>
       </div>
-      <div className="controls">
-        <label>旋转
-          <input type="range" min="-180" max="180" step="1" value={rot} onChange={(e) => setRot(+e.target.value)} />
-          <span className="val">{rot}°</span>
-        </label>
-        <label>缩放
-          <input type="range" min="0.5" max="1.5" step="0.01" value={scale} onChange={(e) => setScale(+e.target.value)} />
-          <span className="val">{scale.toFixed(2)}×</span>
-        </label>
-        <label>倾斜
-          <input type="range" min="-30" max="30" step="1" value={skew} onChange={(e) => setSkew(+e.target.value)} />
-          <span className="val">{skew}°</span>
-        </label>
+      <div className="controls controls-grid three">
+        <RangeField label="旋转角度" min={-180} max={180} step={1} value={rot} display={`${rot}°`} onChange={setRot} />
+        <RangeField label="缩放比例" min={0.5} max={1.5} step={0.01} value={scale} display={`${scale.toFixed(2)}×`} onChange={setScale} />
+        <RangeField label="倾斜变换" min={-30} max={30} step={1} value={skew} display={`${skew}°`} onChange={setSkew} />
       </div>
     </div>
   )
